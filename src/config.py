@@ -5,8 +5,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Config(BaseSettings):
-    bot_token: SecretStr
+    # APP SETTINGS
     debug_level: str = "INFO"
+    database_url: SecretStr
+
+    # BOT SETTINGS
+    bot_token: SecretStr
     admin_ids: List[int] = []
 
     model_config = SettingsConfigDict(

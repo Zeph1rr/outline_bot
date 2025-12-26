@@ -9,7 +9,7 @@ repos:
     rev: 23.12.1
     hooks:
       - id: black
-        language_version: python3.12
+        language_version: python3.14
 
   - repo: https://github.com/pycqa/flake8
     rev: 7.1.0
@@ -19,10 +19,13 @@ repos:
             - "--max-line-length=88"
             - "--extend-ignore=E203,W503"
         additional_dependencies: [flake8-bugbear]
-        language_version: python3.12
+        language_version: python3.14
 
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.8.0
     hooks:
       - id: mypy
-        language_version: python3.12
+        additional_dependencies:
+          - sqlalchemy
+          - sqlmodel
+        language_version: python3.14

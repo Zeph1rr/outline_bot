@@ -16,6 +16,8 @@ alembic = "^1.17.2"
 apscheduler = "^3.11.2"
 loguru = "^0.7.3"
 tenacity = "^9.1.2"
+sqlalchemy = "^2.0.45"
+sqlalchemy2-stubs = "^0.0.2a38"
 
 
 [tool.poetry.group.dev.dependencies]
@@ -30,6 +32,9 @@ target-version = ["py312"]
 [tool.isort]
 profile = "black"
 line_length = 85
+
+[tool.mypy]
+plugins = ["sqlalchemy.ext.mypy.plugin"]
 
 [tool.flake8]
 max-line-length = 85
