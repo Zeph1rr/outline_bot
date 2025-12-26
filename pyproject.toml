@@ -1,0 +1,43 @@
+[tool.poetry]
+name = "src"
+version = "0.1.0"
+description = ""
+authors = ["Anton Grigoryev <grianton535@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "<3.15,>=3.14"
+outline-vpn-api-client = {extras = ["async"], version = "^1.2.2"}
+aiogram = "^3.23.0"
+sqlmodel = "^0.0.29"
+pydantic-settings = "^2.12.0"
+asyncpg = "^0.31.0"
+alembic = "^1.17.2"
+apscheduler = "^3.11.2"
+loguru = "^0.7.3"
+tenacity = "^9.1.2"
+
+
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^4.5.1"
+pytest = "^9.0.2"
+pytest-asyncio = "^1.3.0"
+
+[tool.black]
+line-length = 85
+target-version = ["py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 85
+
+[tool.flake8]
+max-line-length = 85
+extend-ignore = [
+    "E203",  # совместимость с black
+    "W503",  # переносы перед оператором
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
